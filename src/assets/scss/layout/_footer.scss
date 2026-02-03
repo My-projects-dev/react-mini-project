@@ -1,0 +1,44 @@
+@use "../abstracts/mixins" as mixins;
+@use "../abstracts/variables" as vars;
+
+footer {
+  background-color: vars.$background-color;
+  padding: 40px 11% 0;
+
+  h2,
+  p,
+  a {
+    @include mixins.font(400, 0.9rem);
+  }
+
+  h2 {
+    color: vars.$primary-color;
+    margin-bottom: 20px;
+  }
+
+  p,
+  a {
+    color: vars.$list-color;
+  }
+
+  .foot {
+    text-align: center;
+    border-top: 1px solid vars.$list-color;
+    opacity: 0.5;
+    margin-top: 30px;
+    padding: 20px;
+    p {
+      @include mixins.font(400, 0.8rem);
+    }
+  }
+}
+
+#footer_wrapper {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(33.33%, 1fr));
+
+  p,
+  li {
+    margin-bottom: 8px;
+  }
+}

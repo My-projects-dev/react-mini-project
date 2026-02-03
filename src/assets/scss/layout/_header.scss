@@ -1,0 +1,25 @@
+@use "../abstracts/mixins" as mixins;
+@use "../abstracts/variables" as vars;
+
+nav {
+  @include mixins.flex-center($direction: row, $justify: space-between);
+
+  width: 100%;
+  background-color: vars.$background-color;
+  padding: 20px 80px;
+  color: vars.$primary-color;
+
+  .logo > a {
+    @include mixins.font(700, 1.5rem);
+    color: vars.$primary-color;
+  }
+
+  ul {
+    @include mixins.flex-center($direction: row);
+
+    li > a {
+      color: vars.$list-color;
+      @include mixins.font(400, 1.1rem);
+    }
+  }
+}
